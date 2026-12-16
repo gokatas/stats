@@ -20,10 +20,6 @@ func main() {
 	fmt.Println(m.At(2, 1))
 }
 
-type Number interface {
-	~int | ~float64
-}
-
 type Matrix[T Number] struct {
 	Rows int
 	Cols int
@@ -67,6 +63,10 @@ func (m *Matrix[T]) Set(row, col int, val T) error {
 	}
 	m.data[i] = val
 	return nil
+}
+
+type Number interface {
+	~int | ~float64
 }
 
 // T is a "type constraint" (not a new type)
