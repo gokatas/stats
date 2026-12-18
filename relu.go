@@ -6,7 +6,7 @@ type Number interface {
 	~int | ~float64
 }
 
-// Relu replaces two functions below.
+// Relu is a generic function replacing two functions below.
 // T is a "type constraint" (not a new type).
 func Relu[T Number](v T) T {
 	if v < 0 {

@@ -2,6 +2,7 @@ package main
 
 import "fmt"
 
+// Matrix is a generic data structure.
 type Matrix[T Number] struct {
 	Rows int
 	Cols int
