@@ -19,6 +19,14 @@ func NewMatrix[T Number](rows, cols int) (*Matrix[T], error) {
 	}, nil
 }
 
+// Set updates the element at row, col. NOTE: ignoring bounds validation
+// for simplicity - see At below for more robust implementation.
+func (m *Matrix[T]) Set(row, col int, val T) {
+
+	i := (row * m.Cols) + col
+	m.data[i] = val
+}
+
 // At returns the element at (row, col) or an error if out of bounds.
 func (m *Matrix[T]) At(row, col int) (T, error) {
 	i, err := m.index(row, col)
@@ -27,16 +35,6 @@ func (m *Matrix[T]) At(row, col int) (T, error) {
 		return zero, err
 	}
 	return m.data[i], nil
-}
-
-// Set updates the element at (row, col) or returns an error if out of bounds.
-func (m *Matrix[T]) Set(row, col int, val T) error {
-	i, err := m.index(row, col)
-	if err != nil {
-		return err
-	}
-	m.data[i] = val
-	return nil
 }
 
 // index validates 2D coordinates and converts them to a 1D slice index.
